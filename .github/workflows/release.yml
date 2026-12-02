@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: |
+          python -m pip install -r tests/requirements.txt
+          python -m pytest -q
+      - name: Build one zip per skill
+        run: python scripts/build_archives.py --output dist
+      - name: Publish the release with the zips attached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.zip \
+            --title "$GITHUB_REF_NAME" \
+            --notes "One zip per skill. Each holds a single folder with only that skill's files: unzip it into your agent's skills folder, or upload it where your assistant accepts a skill zip." \
+            --verify-tag

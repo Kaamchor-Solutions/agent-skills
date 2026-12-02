@@ -1,0 +1,88 @@
+{
+  "name": "kaamchor",
+  "description": "Agent skills from Kaamchor Solutions: small skills for everyday work, and three larger skills for statistics, Power BI-style analysis and system design.",
+  "owner": {
+    "name": "Kaamchor Solutions",
+    "email": "hello@bekaamchor.com",
+    "url": "https://bekaamchor.com"
+  },
+  "plugins": [
+    {
+      "name": "kaamchor-skills",
+      "source": "./",
+      "description": "All four skills in this repository: notes-to-next-steps, clearer-brief, workflow-untangler and presentation-pair-maker.",
+      "author": { "name": "Kaamchor Solutions" },
+      "homepage": "https://github.com/Kaamchor-Solutions/agent-skills",
+      "repository": "https://github.com/Kaamchor-Solutions/agent-skills",
+      "license": "MIT",
+      "keywords": ["skills", "meetings", "briefs", "workflows", "presentations"],
+      "category": "productivity"
+    },
+    {
+      "name": "notes-to-next-steps",
+      "source": "./skills/notes-to-next-steps",
+      "description": "Turn meeting notes or transcripts into sourced decisions, actions with owners and dates, open questions and contradictions.",
+      "author": { "name": "Kaamchor Solutions" },
+      "license": "MIT",
+      "keywords": ["meetings", "minutes", "action-items"],
+      "category": "productivity"
+    },
+    {
+      "name": "clearer-brief",
+      "source": "./skills/clearer-brief",
+      "description": "Turn a vague request into a short brief with labelled assumptions, at most three questions and a review checklist.",
+      "author": { "name": "Kaamchor Solutions" },
+      "license": "MIT",
+      "keywords": ["briefs", "scoping", "requirements"],
+      "category": "productivity"
+    },
+    {
+      "name": "workflow-untangler",
+      "source": "./skills/workflow-untangler",
+      "description": "Map one recurring workflow step by step and recommend one small, reversible improvement with a way to test it.",
+      "author": { "name": "Kaamchor Solutions" },
+      "license": "MIT",
+      "keywords": ["workflows", "process", "automation"],
+      "category": "productivity"
+    },
+    {
+      "name": "presentation-pair-maker",
+      "source": "./skills/presentation-pair-maker",
+      "description": "Make a matching PowerPoint deck and interactive HTML companion from one approved presentation brief.",
+      "author": { "name": "Kaamchor Solutions" },
+      "license": "MIT",
+      "keywords": ["presentations", "powerpoint", "html"],
+      "category": "productivity"
+    },
+    {
+      "name": "spss-simulator",
+      "source": { "source": "github", "repo": "Kaamchor-Solutions/SPSS-Simulator-Skills" },
+      "description": "SPSS-style statistical analysis with a Python helper for real calculations. Not IBM SPSS.",
+      "author": { "name": "Kaamchor Solutions" },
+      "homepage": "https://github.com/Kaamchor-Solutions/SPSS-Simulator-Skills",
+      "license": "MIT",
+      "keywords": ["statistics", "spss", "data-analysis"],
+      "category": "data"
+    },
+    {
+      "name": "powerbi-simulator",
+      "source": { "source": "github", "repo": "Kaamchor-Solutions/PowerBI-Simulator-Skills" },
+      "description": "Power BI-style data modelling, DAX and report planning with a helper for simple checks. Not Microsoft Power BI.",
+      "author": { "name": "Kaamchor Solutions" },
+      "homepage": "https://github.com/Kaamchor-Solutions/PowerBI-Simulator-Skills",
+      "license": "MIT",
+      "keywords": ["power-bi", "dax", "data-modelling"],
+      "category": "data"
+    },
+    {
+      "name": "system-design-coach",
+      "source": { "source": "github", "repo": "Kaamchor-Solutions/System-Design-Coach" },
+      "description": "Turn a software idea or repository into a right-sized PRD and architecture pack, with trade-offs in plain language.",
+      "author": { "name": "Kaamchor Solutions" },
+      "homepage": "https://github.com/Kaamchor-Solutions/System-Design-Coach",
+      "license": "MIT",
+      "keywords": ["system-design", "architecture", "prd"],
+      "category": "development"
+    }
+  ]
+}

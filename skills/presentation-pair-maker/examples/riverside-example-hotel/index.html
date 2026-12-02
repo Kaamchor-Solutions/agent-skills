@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <meta name="description" content="Explore a practical three-session AI learning journey for The Riverside Example Hotel, with clickable tool demos, Google Workspace practice and a safe Cue workflow preview.">
+  <title>A practical AI learning journey | The Riverside Example Hotel</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f1e8;
+      --paper-deep: #ebe5d9;
+      --ink: #172c2e;
+      --muted: #586967;
+      --teal: #1f6e67;
+      --teal-dark: #174e4b;
+      --coral: #d57856;
+      --gold: #e9bb70;
+      --line: rgba(23, 44, 46, .16);
+      --white: #fffdf8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --shadow: 0 24px 64px rgba(22, 43, 42, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
+    a { color: inherit; }
+    button { color: inherit; font: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; border-radius: 5px; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin-inline: auto; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; padding: 22px 0; gap: 20px; }
+    .brand { display:flex; align-items:center; gap: 11px; text-decoration:none; font-size:.78rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
+    .brand-mark { display:grid; place-items:center; width:34px; height:34px; border:1px solid var(--teal); border-radius:50%; color:var(--teal); font: 1.1rem var(--serif); }
+    .toplink { text-decoration:none; font-size:.86rem; font-weight:650; border-bottom:1px solid var(--teal); padding: 3px 0; }
+    .hero { position:relative; isolation:isolate; overflow:hidden; min-height:min(730px, calc(100svh - 78px)); display:grid; align-items:center; border-radius:18px; background:linear-gradient(112deg,#163e40 0%,#205a59 51%,#c57252 100%); color:#fffaf0; box-shadow:var(--shadow); }
+    .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(11,36,39,.87) 0%,rgba(16,47,48,.72) 48%,rgba(26,49,48,.12) 100%); }
+    .hero-art { position:absolute; z-index:-2; inset:0; width:100%; height:100%; }
+    .hero-content { width:min(710px,78%); padding:clamp(32px,7vw,88px); }
+    .eyebrow { display:flex; align-items:center; gap:11px; color:#f5c889; font-size:.74rem; font-weight:750; letter-spacing:.17em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:28px; height:1px; background:currentColor; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { margin:20px 0; font:clamp(3rem,7.7vw,6.6rem)/.98 var(--serif); letter-spacing:-.055em; max-width:750px; }
+    .hero-lede { max-width:520px; color:rgba(255,250,240,.87); font-size:clamp(1rem,1.7vw,1.18rem); }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:9px 18px; margin-top:30px; color:#f8ddad; font-size:.78rem; font-weight:650; letter-spacing:.06em; text-transform:uppercase; }
+    .hero-meta span { display:inline-flex; align-items:center; gap:8px; }
+    .hero-meta i { width:5px; height:5px; border-radius:50%; background:var(--gold); }
+    .down { display:inline-grid; place-items:center; width:42px; height:42px; margin-top:30px; border:1px solid rgba(255,250,240,.55); border-radius:50%; text-decoration:none; font-size:1.2rem; transition:transform .2s ease,background .2s ease; }
+    .down:hover { transform:translateY(3px); background:rgba(255,255,255,.12); }
+    .intro { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:end; padding:clamp(76px,12vw,145px) 5vw 82px; }
+    .intro h2,.closing h2 { font:clamp(2.3rem,4.5vw,4.4rem)/1.03 var(--serif); letter-spacing:-.045em; margin:12px 0 0; }
+    .intro-copy { color:var(--muted); max-width:490px; font-size:1.02rem; }
+    .intro-copy strong { color:var(--ink); }
+    .microcopy { margin:23px 0 10px; color:var(--muted); font-size:.8rem; font-weight:650; }
+    .tool-band { display:flex; flex-wrap:wrap; gap:9px; }
+    .tool-chip { display:inline-flex; align-items:center; gap:8px; padding:9px 13px; border:1px solid var(--line); border-radius:999px; background:rgba(255,253,248,.68); color:var(--ink); font-size:.82rem; font-weight:700; cursor:pointer; transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease; }
+    .tool-chip:hover { transform:translateY(-2px); border-color:var(--teal); background:#fffdf8; box-shadow:0 7px 18px rgba(23,44,46,.08); }
+    .tool-glyph { display:grid; place-items:center; width:21px; height:21px; border-radius:50%; background:#dce9e2; color:var(--teal-dark); font:700 .69rem var(--sans); }
+    .journey { padding:0 0 78px; }
+    .journey-head { display:flex; justify-content:space-between; align-items:end; gap:24px; padding:0 5vw 30px; }
+    .journey-head h2 { margin:8px 0 0; font:clamp(2.1rem,4vw,3.6rem)/1 var(--serif); letter-spacing:-.04em; }
+    .journey-head p { max-width:300px; margin:0; color:var(--muted); font-size:.95rem; }
+    .chapters { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .chapter { position:relative; display:flex; flex-direction:column; min-height:515px; padding:27px 25px 24px; border:1px solid var(--line); border-radius:14px; background:var(--white); overflow:hidden; transition:transform .3s ease,box-shadow .3s ease; }
+    .chapter:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+    .chapter:nth-child(2) { background:#e9f0e9; }
+    .chapter:nth-child(3) { color:#fffaf0; background:var(--teal-dark); border-color:transparent; }
+    .chapter-number { display:flex; align-items:center; justify-content:space-between; color:var(--teal); font-size:.73rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
+    .chapter:nth-child(3) .chapter-number { color:#f2c981; }
+    .chapter-number b { font:1.3rem var(--serif); letter-spacing:0; }
+    .chapter h3 { margin:39px 0 14px; font:clamp(1.75rem,2.55vw,2.45rem)/1.04 var(--serif); letter-spacing:-.035em; }
+    .chapter p { color:var(--muted); font-size:.92rem; }
+    .chapter:nth-child(3) p { color:rgba(255,250,240,.78); }
+    .chapter .small-label { margin:14px 0 9px; color:var(--teal); font-size:.68rem; font-weight:750; letter-spacing:.11em; text-transform:uppercase; }
+    .chapter:nth-child(3) .small-label { color:#f2c981; }
+    .chapter .tool-band { gap:7px; }
+    .chapter .tool-chip { padding:6px 9px; font-size:.74rem; }
+    .chapter:nth-child(3) .tool-chip { color:#fffaf0; border-color:rgba(255,255,255,.24); background:rgba(255,255,255,.08); }
+    .chapter:nth-child(3) .tool-chip:hover { background:rgba(255,255,255,.18); }
+    .chapter:nth-child(3) .tool-glyph { color:#fffaf0; background:rgba(255,255,255,.18); }
+    .chapter-footer { display:flex; align-items:center; gap:12px; margin-top:auto; padding-top:22px; color:var(--teal); font-size:.8rem; font-weight:700; }
+    .chapter:nth-child(3) .chapter-footer { color:#f2c981; }
+    .chapter-footer::before { content:""; width:24px; height:1px; background:currentColor; }
+    .preview-button,.replay-button { display:inline-flex; align-items:center; justify-content:center; gap:9px; width:max-content; margin-top:17px; padding:10px 14px; border:1px solid var(--teal); border-radius:999px; background:transparent; color:var(--teal-dark); font-size:.82rem; font-weight:750; cursor:pointer; transition:background .2s ease,color .2s ease,transform .2s ease; }
+    .preview-button:hover,.replay-button:hover { transform:translateY(-1px); background:var(--teal); color:white; }
+    .chapter:nth-child(3) .preview-button { border-color:#f2c981; color:#fffaf0; }
+    .chapter:nth-child(3) .preview-button:hover { background:#f2c981; color:var(--teal-dark); }
+    .practice-lab { margin:8px 0 88px; padding:30px 32px; border-radius:15px; background:#e8e0d3; }
+    .practice-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:18px; }
+    .practice-head h2 { margin:8px 0 0; font:clamp(1.7rem,3vw,2.6rem)/1.04 var(--serif); letter-spacing:-.035em; }
+    .practice-head p { max-width:330px; margin:0; color:var(--muted); font-size:.9rem; }
+    .practice-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .practice-step { display:flex; align-items:center; gap:12px; min-height:76px; padding:13px 14px; text-align:left; border:1px solid rgba(23,44,46,.16); border-radius:10px; background:rgba(255,253,248,.72); cursor:pointer; transition:transform .2s ease,border-color .2s ease,background .2s ease; }
+    .practice-step:hover { transform:translateY(-3px); border-color:var(--teal); background:var(--white); }
+    .step-num { flex:0 0 29px; display:grid; place-items:center; width:29px; height:29px; border-radius:50%; background:var(--teal); color:white; font-size:.75rem; font-weight:750; }
+    .practice-step b { display:block; font-size:.84rem; line-height:1.3; }
+    .practice-step small { display:block; margin-top:3px; color:var(--muted); font-size:.72rem; }
+    .bridge { display:grid; grid-template-columns:1.1fr .9fr; gap:44px; align-items:center; margin:0 0 90px; padding:36px 42px; border:1px solid var(--line); border-radius:14px; }
+    .bridge h2 { margin:0; font:clamp(1.9rem,3.5vw,3rem)/1.05 var(--serif); letter-spacing:-.04em; }
+    .bridge p { margin:0; color:var(--muted); }
+    .bridge strong { color:var(--ink); }
+    .guardrail { display:grid; grid-template-columns:.95fr 1.05fr; overflow:hidden; border-radius:16px; background:#e7ddd0; }
+    .guardrail-lead { padding:clamp(28px,5vw,55px); background:var(--coral); color:#fffaf0; }
+    .guardrail-lead .eyebrow { color:#ffedc9; }
+    .guardrail-lead h2 { margin:18px 0 0; font:clamp(2rem,4vw,3.8rem)/1.02 var(--serif); letter-spacing:-.04em; }
+    .guardrail-body { padding:clamp(28px,5vw,55px); }
+    .rule { display:grid; grid-template-columns:25px 1fr; gap:13px; padding:12px 0; border-bottom:1px solid var(--line); color:#435754; font-size:.92rem; }
+    .rule:last-child { border-bottom:0; }
+    .rule b { display:grid; place-items:center; width:23px; height:23px; border-radius:50%; background:var(--teal); color:white; font-size:.7rem; }
+    .closing { display:grid; grid-template-columns:1fr auto; gap:30px; align-items:end; padding:clamp(80px,12vw,145px) 5vw 74px; }
+    .closing h2 { max-width:680px; }
+    .closing p { max-width:520px; margin:18px 0 0; color:var(--muted); }
+    .seal { display:grid; place-items:center; width:112px; height:112px; padding:15px; border:1px solid var(--teal); border-radius:50%; color:var(--teal); text-align:center; font:1rem/1.1 var(--serif); transform:rotate(-8deg); }
+    footer { display:flex; justify-content:space-between; gap:20px; padding:21px 0 28px; border-top:1px solid var(--line); color:var(--muted); font-size:.78rem; }
+    footer span:last-child { text-align:right; }
+
+    dialog { width:min(760px,calc(100% - 28px)); max-width:none; max-height:min(88vh,850px); padding:0; overflow:auto; border:0; border-radius:18px; background:var(--white); color:var(--ink); box-shadow:0 28px 90px rgba(8,31,32,.32); }
+    dialog::backdrop { background:rgba(14,36,37,.66); backdrop-filter:blur(5px); }
+    dialog[open] { animation:dialog-in .28s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes dialog-in { from { opacity:0; transform:translateY(18px) scale(.975); } to { opacity:1; transform:translateY(0) scale(1); } }
+    .dialog-inner { padding:clamp(22px,5vw,42px); }
+    .dialog-top { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; }
+    .dialog-kicker { margin:0 0 8px; color:var(--teal); font-size:.7rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    .dialog-title { margin:0; font:clamp(2rem,5vw,3.1rem)/1 var(--serif); letter-spacing:-.04em; }
+    .dialog-summary { max-width:620px; margin:15px 0 21px; color:var(--muted); }
+    .dialog-close { flex:0 0 40px; display:grid; place-items:center; width:40px; height:40px; border:1px solid var(--line); border-radius:50%; background:transparent; font-size:1.35rem; cursor:pointer; }
+    .dialog-close:hover { background:#f0eae0; }
+    .demo-window { position:relative; overflow:hidden; padding:21px; border:1px solid rgba(23,44,46,.13); border-radius:14px; background:linear-gradient(140deg,#f3f1e9,#e4eee8); }
+    .demo-window-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:15px; color:#4c6661; font-size:.71rem; font-weight:750; letter-spacing:.09em; text-transform:uppercase; }
+    .demo-live { display:inline-flex; align-items:center; gap:7px; }
+    .demo-live::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--coral); box-shadow:0 0 0 4px rgba(213,120,86,.15); }
+    .demo-track { display:grid; grid-template-columns:repeat(3,1fr); gap:11px; }
+    .demo-card { position:relative; min-height:130px; padding:15px 14px; border:1px solid rgba(23,44,46,.13); border-radius:10px; background:rgba(255,253,248,.94); opacity:.3; transform:translateY(8px); }
+    .demo-card .demo-count { display:grid; place-items:center; width:24px; height:24px; margin-bottom:12px; border-radius:50%; background:#dce9e2; color:var(--teal-dark); font-size:.7rem; font-weight:800; }
+    .demo-card strong { display:block; margin-bottom:5px; font-size:.86rem; }
+    .demo-card p { margin:0; color:var(--muted); font-size:.76rem; line-height:1.45; }
+    .demo-track.is-playing .demo-card { animation:stage-in .65s cubic-bezier(.2,.75,.25,1) forwards; }
+    .demo-track.is-playing .demo-card:nth-child(2) { animation-delay:.48s; }
+    .demo-track.is-playing .demo-card:nth-child(3) { animation-delay:.96s; }
+    @keyframes stage-in { 0% { opacity:.3; transform:translateY(9px) scale(.985); } 65% { opacity:1; transform:translateY(-2px) scale(1.015); } 100% { opacity:1; transform:translateY(0) scale(1); } }
+    .demo-note { margin:13px 0 0; color:var(--muted); font-size:.73rem; }
+    .dialog-actions { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-top:20px; }
+    .dialog-actions .preview-button { margin-top:0; }
+    .dialog-hint { margin:0; color:var(--muted); font-size:.76rem; }
+    .noscript { margin:10px 0 0; color:#7c3025; font-size:.8rem; }
+    @media (max-width:850px) {
+      .chapters { grid-template-columns:1fr 1fr; }
+      .chapter:last-child { grid-column:1/-1; min-height:420px; }
+      .practice-steps { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:650px) {
+      .wrap { width:min(100% - 28px,580px); }
+      .topbar { padding:15px 0; }
+      .brand { font-size:.68rem; letter-spacing:.09em; }
+      .brand-mark { width:31px; height:31px; }
+      .toplink { font-size:.77rem; }
+      .hero { min-height:calc(83svh - 58px); border-radius:13px; }
+      .hero-content { width:100%; padding:34px 25px 40px; }
+      .hero::before { background:linear-gradient(90deg,rgba(11,36,39,.84),rgba(16,47,48,.52)); }
+      h1 { font-size:clamp(3.05rem,14vw,4.8rem); }
+      .hero-meta { margin-top:24px; font-size:.69rem; }
+      .intro { grid-template-columns:1fr; gap:23px; padding:73px 5px 60px; }
+      .intro h2,.closing h2 { font-size:clamp(2.5rem,11vw,3.8rem); }
+      .journey { padding-bottom:62px; }
+      .journey-head { display:block; padding:0 5px 20px; }
+      .journey-head p { margin-top:13px; }
+      .chapters { grid-template-columns:1fr; gap:11px; }
+      .chapter,.chapter:last-child { grid-column:auto; min-height:0; padding:23px; }
+      .chapter h3 { margin:28px 0 12px; font-size:2.25rem; }
+      .chapter-footer { padding-top:19px; }
+      .practice-lab { margin:0 0 65px; padding:23px 18px; }
+      .practice-head { display:block; }
+      .practice-head p { margin-top:12px; }
+      .practice-steps { grid-template-columns:1fr 1fr; gap:8px; }
+      .practice-step { min-height:83px; padding:10px; gap:9px; }
+      .practice-step b { font-size:.77rem; }
+      .practice-step small { font-size:.68rem; }
+      .bridge { grid-template-columns:1fr; gap:14px; margin:0 0 68px; padding:26px 22px; }
+      .guardrail { grid-template-columns:1fr; }
+      .closing { grid-template-columns:1fr; padding:78px 5px 55px; }
+      .seal { width:89px; height:89px; font-size:.86rem; }
+      footer { display:block; padding-bottom:23px; }
+      footer span { display:block; }
+      footer span:last-child { margin-top:6px; text-align:left; }
+      .demo-window { padding:14px; }
+      .demo-track { grid-template-columns:1fr; gap:8px; }
+      .demo-card { display:grid; grid-template-columns:28px 1fr; column-gap:10px; min-height:0; padding:12px; }
+      .demo-card .demo-count { grid-row:span 2; margin:0; }
+      .demo-card strong { margin:1px 0 3px; }
+      .demo-card p { grid-column:2; }
+      .dialog-actions { align-items:flex-start; flex-direction:column; }
+    }
+    @media (max-width:370px) {
+      .wrap { width:calc(100% - 22px); }
+      .toplink { font-size:.72rem; }
+      .practice-steps { grid-template-columns:1fr; }
+      .hero-content { padding-inline:21px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+      .demo-track.is-playing .demo-card { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="The Riverside Example Hotel, back to top"><span class="brand-mark" aria-hidden="true">R</span><span>The Riverside Example Hotel</span></a>
+      <a class="toplink" href="#journey">Explore the journey <span aria-hidden="true">↘</span></a>
+    </header>
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <svg class="hero-art" viewBox="0 0 1440 850" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An abstract dusk view of hills, town lights and a wide river">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#efaa8b"/><stop offset=".44" stop-color="#cc795d"/><stop offset="1" stop-color="#244e4b"/></linearGradient><linearGradient id="river" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9b46c"/><stop offset=".55" stop-color="#3c7b77"/><stop offset="1" stop-color="#173d41"/></linearGradient></defs>
+          <rect width="1440" height="850" fill="url(#sky)"/><circle cx="1070" cy="172" r="81" fill="#f1c680" opacity=".83"/>
+          <path d="M0 402 Q160 338 292 374 T570 354 T846 380 T1124 339 T1440 371 V850 H0Z" fill="#344d48" opacity=".84"/><path d="M0 483 Q172 426 335 463 T650 440 T986 474 T1245 427 T1440 453 V850 H0Z" fill="#203f40"/><path d="M0 560 Q210 523 400 560 T760 544 T1120 567 T1440 530 V850 H0Z" fill="#1a393b"/><path d="M0 613 Q280 579 530 615 T1010 599 T1440 627 V850 H0Z" fill="url(#river)" opacity=".94"/>
+          <path d="M0 699 Q245 654 510 699 T1020 681 T1440 704" fill="none" stroke="#f0c27c" stroke-width="3" opacity=".52"/><path d="M0 743 Q285 714 555 745 T1070 729 T1440 747" fill="none" stroke="#d9b57c" stroke-width="2" opacity=".35"/>
+          <g fill="#172f32" opacity=".9"><path d="M0 518h78v-38h38v51h30v-66h42v49h33v-77h55v105h28v-45h47v54h35v-87h64v102H0z"/><path d="M840 502h40v-42h28v55h36v-68h54v82h34v-56h30v68h40v-93h58v93h32v-50h40v62h55v-79h58v84h95v40H840z"/></g>
+          <g fill="#f2c981" opacity=".88"><circle cx="92" cy="491" r="3"/><circle cx="265" cy="477" r="3"/><circle cx="342" cy="519" r="3"/><circle cx="915" cy="485" r="3"/><circle cx="1038" cy="478" r="3"/><circle cx="1219" cy="470" r="3"/><circle cx="1350" cy="512" r="3"/></g><path d="M625 662 Q724 625 828 666 L922 705 Q813 681 713 711 L602 703Z" fill="#172f32" opacity=".82"/><path d="M685 647h95v8h-95z M712 630h40v17h-40z" fill="#172f32" opacity=".82"/>
+        </svg>
+        <div class="hero-content">
+          <div class="eyebrow">A proposed three-session programme</div>
+          <h1 id="hero-title">Make AI useful. Keep people in control.</h1>
+          <p class="hero-lede">A practical learning journey for The Riverside Example Hotel, moving from everyday AI tools to safe, hands-on workflows one small step at a time.</p>
+          <div class="hero-meta"><span><i></i> Hands-on practice</span><span><i></i> No coding required</span><span><i></i> People stay in charge</span></div>
+          <a class="down" href="#why" aria-label="Scroll to the learning journey">↓</a>
+        </div>
+      </section>
+
+      <section class="intro" id="why" aria-labelledby="intro-title">
+        <div><div class="eyebrow" style="color:var(--teal)">A better starting point</div><h2 id="intro-title">Not more AI for its own sake. Better ways to do real work.</h2></div>
+        <div class="intro-copy">
+          <p>Think of AI as a helpful first-draft partner: it can sort, summarise and suggest. A person brings the context, checks the answer and decides what happens next.</p>
+          <p><strong>Across three sessions, the team will try a small set of tools, practise with Google Workspace, then preview a safe microsite and a Cue agentic workflow.</strong></p>
+          <p class="microcopy">Tap a tool to watch a short, illustrative workflow.</p>
+          <div class="tool-band" aria-label="The six approved tools">
+            <button class="tool-chip" data-demo-kind="tool" data-demo-id="chatgpt"><span class="tool-glyph" aria-hidden="true">C</span>ChatGPT</button>
+            <button class="tool-chip" data-demo-kind="tool" data-demo-id="claude"><span class="tool-glyph" aria-hidden="true">Cl</span>Claude</button>
+            <button class="tool-chip" data-demo-kind="tool" data-demo-id="gemini"><span class="tool-glyph" aria-hidden="true">G</span>Gemini</button>
+            <button class="tool-chip" data-demo-kind="tool" data-demo-id="perplexity"><span class="tool-glyph" aria-hidden="true">P</span>Perplexity</button>
+            <button class="tool-chip" data-demo-kind="tool" data-demo-id="wispr"><span class="tool-glyph" aria-hidden="true">W</span>Wispr Flow</button>
+            <button class="tool-chip" data-demo-kind="tool" data-demo-id="cue"><span class="tool-glyph" aria-hidden="true">Cu</span>Cue</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="journey" id="journey" aria-labelledby="journey-title">
+        <div class="journey-head"><div><div class="eyebrow" style="color:var(--teal)">The learning journey</div><h2 id="journey-title">Three sessions. One steady build.</h2></div><p>Start with familiar tasks. Practise on safe examples. Finish with a preview, not an autopilot.</p></div>
+        <div class="chapters">
+          <article class="chapter">
+            <div class="chapter-number"><span>Session one · Notice</span><b>01</b></div>
+            <h3>Find the right tool for the task.</h3>
+            <p>Compare everyday AI tools using the same fictional hospitality scenario. Practise asking clearly, checking the answer and spotting when a human must step in.</p>
+            <div class="small-label">The six-tool shortlist · tap any tool</div>
+            <div class="tool-band" aria-label="Explore each approved tool">
+              <button class="tool-chip" data-demo-kind="tool" data-demo-id="chatgpt"><span class="tool-glyph" aria-hidden="true">C</span>ChatGPT</button><button class="tool-chip" data-demo-kind="tool" data-demo-id="claude"><span class="tool-glyph" aria-hidden="true">Cl</span>Claude</button><button class="tool-chip" data-demo-kind="tool" data-demo-id="gemini"><span class="tool-glyph" aria-hidden="true">G</span>Gemini</button><button class="tool-chip" data-demo-kind="tool" data-demo-id="perplexity"><span class="tool-glyph" aria-hidden="true">P</span>Perplexity</button><button class="tool-chip" data-demo-kind="tool" data-demo-id="wispr"><span class="tool-glyph" aria-hidden="true">W</span>Wispr Flow</button><button class="tool-chip" data-demo-kind="tool" data-demo-id="cue"><span class="tool-glyph" aria-hidden="true">Cu</span>Cue</button>
+            </div>
+            <div class="chapter-footer">Choose with confidence</div>
+            <button class="preview-button" data-demo-kind="session" data-demo-id="one">Preview session one <span aria-hidden="true">↗</span></button>
+          </article>
+          <article class="chapter">
+            <div class="chapter-number"><span>Session two · Practise</span><b>02</b></div>
+            <h3>Bring the practice into Workspace.</h3>
+            <p>Use synthetic examples in Google Docs, Sheets, Gmail and Slides. Try approved connector or integration examples, such as turning a safe sample document into a draft shift brief.</p>
+            <div class="small-label">A repeatable habit</div>
+            <p><strong>Prepare safe input → ask → review → edit → save or share.</strong> A draft stays a draft until a person checks and approves it.</p>
+            <div class="chapter-footer">Make practice repeatable</div>
+            <button class="preview-button" data-demo-kind="session" data-demo-id="two">Preview Workspace practice <span aria-hidden="true">↗</span></button>
+          </article>
+          <article class="chapter">
+            <div class="chapter-number"><span>Session three · Preview</span><b>03</b></div>
+            <h3>Prototype the idea. Pause before action.</h3>
+            <p>Sketch a simple, mobile-friendly microsite, then preview a Cue agentic workflow: approved source → draft answer → staff review. The demo stays in a sandbox.</p>
+            <div class="small-label">The boundary is part of the design</div>
+            <p>No guest records, live hotel systems, bookings, payments or messages are connected. Nothing is published or sent automatically.</p>
+            <div class="chapter-footer">Keep a person in the loop</div>
+            <button class="preview-button" data-demo-kind="session" data-demo-id="three">Preview the safe workflow <span aria-hidden="true">↗</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="practice-lab" aria-labelledby="practice-title">
+        <div class="practice-head"><div><div class="eyebrow" style="color:var(--teal)">A tiny practice loop</div><h2 id="practice-title">Tap a step. See what good looks like.</h2></div><p>These clickable examples model the habit used in every session. They use fictional information only.</p></div>
+        <div class="practice-steps">
+          <button class="practice-step" data-demo-kind="habit" data-demo-id="prepare"><span class="step-num">1</span><span><b>Prepare safe input</b><small>Use a fictional sample</small></span></button>
+          <button class="practice-step" data-demo-kind="habit" data-demo-id="ask"><span class="step-num">2</span><span><b>Ask with context</b><small>Say what you need</small></span></button>
+          <button class="practice-step" data-demo-kind="habit" data-demo-id="review"><span class="step-num">3</span><span><b>Review and edit</b><small>Check before using</small></span></button>
+          <button class="practice-step" data-demo-kind="habit" data-demo-id="decide"><span class="step-num">4</span><span><b>Decide what happens</b><small>A person stays in charge</small></span></button>
+        </div>
+      </section>
+
+      <aside class="bridge" aria-label="Programme format"><h2>Small, practical steps beat a big leap into the unknown.</h2><p><strong>Suggested format:</strong> three 120-minute sessions with pair work, fictional examples and facilitator-led demos. Participants do not need coding experience or paid sign-ups. Tool access and Workspace permissions can be checked before delivery.</p></aside>
+
+      <section class="guardrail" aria-labelledby="guardrail-title">
+        <div class="guardrail-lead"><div class="eyebrow">A promise in every session</div><h2 id="guardrail-title">Helpful technology. Human judgement.</h2></div>
+        <div class="guardrail-body"><div class="rule"><b>1</b><span>Use fictional examples or explicitly approved public information.</span></div><div class="rule"><b>2</b><span>Keep guest, payment, staff and confidential hotel information out of unapproved tools.</span></div><div class="rule"><b>3</b><span>Check facts, calculations, tone and translations before anything is used.</span></div><div class="rule"><b>4</b><span>Ask a person to approve any guest-facing response or external action.</span></div></div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title"><div><div class="eyebrow" style="color:var(--teal)">The outcome</div><h2 id="closing-title">A clearer first step toward thoughtful AI use.</h2><p>The team leaves with practical habits, reusable examples and a safe prototype to discuss. Any live integration or publication would need its own approval and review.</p></div><div class="seal" aria-label="Practice first, review always">Practice<br>first.<br>Review<br>always.</div></section>
+    </main>
+    <footer><span>A practical AI learning journey · The Riverside Example Hotel</span><span>Proposal snapshot · No live systems connected</span></footer>
+  </div>
+
+  <dialog id="demo-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-summary">
+    <div class="dialog-inner">
+      <div class="dialog-top"><div><p class="dialog-kicker" id="dialog-kicker">Interactive preview</p><h2 class="dialog-title" id="dialog-title">A short demo</h2></div><button class="dialog-close" type="button" aria-label="Close preview">×</button></div>
+      <p class="dialog-summary" id="dialog-summary"></p>
+      <div class="demo-window" aria-label="Illustrative workflow animation"><div class="demo-window-head"><span>Sample workflow</span><span class="demo-live">Step by step</span></div><div class="demo-track" id="demo-track" aria-live="polite"></div></div>
+      <p class="demo-note">Illustrative training animation only. It does not connect to or control a live tool, account, hotel system or guest data.</p>
+      <div class="dialog-actions"><button class="replay-button" id="replay-demo" type="button">Replay the animation <span aria-hidden="true">↻</span></button><p class="dialog-hint">Press Esc or tap × to close.</p></div>
+    </div>
+  </dialog>
+  <script>
+    const toolDemos = {
+      chatgpt: { title: 'ChatGPT', summary: 'See a simple example of turning a clear request into a first draft, then checking it before use.', stages: [['Give context','A staff member asks for a friendly reply to a fictional late-arrival question.'],['Get a first draft','The tool suggests wording based only on the details provided.'],['Check and edit','A person checks accuracy, tone and policy before deciding what to do.']] },
+      claude: { title: 'Claude', summary: 'Preview a careful way to work through a longer fictional note and turn it into a concise summary.', stages: [['Share a sample','Use a made-up shift note with no guest or staff details.'],['Ask for a summary','Request key points, open questions or a clearer structure.'],['Keep the context','A person checks the summary against the original before relying on it.']] },
+      gemini: { title: 'Gemini', summary: 'Watch a general-purpose example: organise a fictional task, request a draft, then review it.', stages: [['Describe the task','Give a clear goal and safe background for a made-up hotel scenario.'],['Shape an answer','Ask for an outline, options or a first draft to help get started.'],['Verify the result','Check details and any product or account-specific behaviour in the real setting.']] },
+      perplexity: { title: 'Perplexity', summary: 'Explore a research-style question, inspect the sources shown, and verify what matters.', stages: [['Ask a question','For example: what should a visitor know about a public local attraction?'],['Explore sources','Review the links and evidence surfaced with the answer.'],['Confirm key facts','Open reliable original sources and check dates before sharing.']] },
+      wispr: { title: 'Wispr Flow', summary: 'See a voice-to-text style workflow: speak a draft, review the transcription, and choose where it goes.', stages: [['Speak a thought','Dictate a short, fictional shift update in your own words.'],['Get editable text','A transcription-style draft appears for review.'],['Choose what to do','Correct names and details, then copy it only where appropriate.']] },
+      cue: { title: 'Cue', summary: 'Preview an assistant workflow that prepares a draft for a person to review before any next step.', stages: [['Choose an approved source','Use a safe sample or information explicitly approved for the workflow.'],['Prepare a draft','Cue can help assemble a proposed answer from the permitted context.'],['Ask a person','A staff member reviews and decides whether to edit, share or stop.']] }
+    };
+    const sessionDemos = {
+      one: { title: 'Session one · Everyday tools', summary: 'Compare tools using the same made-up hospitality situation. The goal is to notice which kind of help fits, not to rank tools.', stages: [['Choose a fictional task','Try a sample guest question with invented details.'],['Compare the drafts','Notice clarity, usefulness, missing context and uncertainty.'],['Make the call','A person checks the answer and chooses the next step.']] },
+      two: { title: 'Session two · Google Workspace', summary: 'Practise a safe draft-and-review routine with synthetic examples in Docs, Sheets, Gmail and Slides, plus approved connector or integration examples.', stages: [['Start with sample content','Use a fictional shift note or made-up table, never live guest records.'],['Create a draft','Try a supported Workspace feature or approved connector example.'],['Review before sharing','Check the result and permissions; a person decides whether to save or share.']] },
+      three: { title: 'Session three · Microsite + Cue preview', summary: 'Sketch a small mobile-friendly microsite and preview a Cue workflow in a sandbox. There are no live integrations or automatic external actions.', stages: [['Sketch a microsite','Build a simple mockup from fictional content.'],['Prepare a Cue draft','Use an approved sample source to create a proposed answer.'],['Pause for review','A staff member checks it. Nothing is booked, paid, sent or published.']] }
+    };
+    const habitDemos = {
+      prepare: { title: 'Step 1 · Prepare safe input', summary: 'Swap real personal or confidential details for fictional examples or approved public information.', stages: [['Pick a practice task','Choose a made-up question, shift note or table.'],['Remove sensitive detail','Leave out guest, payment, staff and confidential information.'],['Check the boundary','Use only sources and tools approved for the exercise.']] },
+      ask: { title: 'Step 2 · Ask with context', summary: 'A clear request tells the tool the task, useful context, constraints and the shape of the answer you need.', stages: [['Say the goal','For example: draft a warm, concise reply.'],['Add safe context','Give fictional details and any relevant constraints.'],['Name the format','Ask for a short draft, list or summary to review.']] },
+      review: { title: 'Step 3 · Review and edit', summary: 'Treat an AI response as a draft. Check facts, calculations, tone and translations before it is used.', stages: [['Check the facts','Compare important details with a reliable source.'],['Check the fit','Look for missing context, odd tone or made-up claims.'],['Edit the draft','Correct it or discard it if it is not good enough.']] },
+      decide: { title: 'Step 4 · Decide what happens', summary: 'A person decides whether to save, share, send or stop. The demo never takes an external action.', stages: [['Show the draft','Keep it clearly labelled as a draft.'],['Ask for approval','The responsible person reviews the final version.'],['Choose deliberately','Only take an allowed next step after human approval.']] }
+    };
+    const dialog = document.querySelector('#demo-dialog');
+    const track = document.querySelector('#demo-track');
+    const closeButton = document.querySelector('.dialog-close');
+    let currentDemo = null;
+    function playAnimation() {
+      track.classList.remove('is-playing');
+      void track.offsetWidth;
+      track.classList.add('is-playing');
+    }
+    function openDemo(kind, id, trigger) {
+      const set = kind === 'tool' ? toolDemos : kind === 'session' ? sessionDemos : habitDemos;
+      const demo = set[id];
+      if (!demo) return;
+      currentDemo = demo;
+      document.querySelector('#dialog-kicker').textContent = kind === 'tool' ? 'Tool snapshot · illustrative' : kind === 'session' ? 'Session preview · tap through' : 'Safe-work habit · practice example';
+      document.querySelector('#dialog-title').textContent = demo.title;
+      document.querySelector('#dialog-summary').textContent = demo.summary;
+      track.innerHTML = demo.stages.map((stage, index) => `<article class="demo-card"><span class="demo-count" aria-hidden="true">${index + 1}</span><strong>${stage[0]}</strong><p>${stage[1]}</p></article>`).join('');
+      if (!dialog.open) dialog.showModal();
+      playAnimation();
+      closeButton.focus();
+    }
+    document.addEventListener('click', event => {
+      const trigger = event.target.closest('[data-demo-kind][data-demo-id]');
+      if (trigger) openDemo(trigger.dataset.demoKind, trigger.dataset.demoId, trigger);
+    });
+    closeButton.addEventListener('click', () => dialog.close());
+    document.querySelector('#replay-demo').addEventListener('click', playAnimation);
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && dialog.open) dialog.close();
+    });
+  </script>
+</body>
+</html>
